@@ -1,0 +1,321 @@
+﻿@page "/"
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Điện Cơ Hoàng Phát</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* Header Top */
+        .header-top {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-top-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: #6c757d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo::before {
+            content: "⚙️";
+            font-size: 28px;
+        }
+
+        .logo::after {
+            content: "";
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            top: 15px;
+            left: 20px;
+        }
+
+        .company-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #007bff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #495057;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: #007bff;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-main {
+            font-weight: bold;
+            font-size: 16px;
+            color: #007bff;
+        }
+
+        .contact-sub {
+            font-size: 13px;
+            color: #6c757d;
+        }
+
+        /* Navigation Menu */
+        .navbar {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 18px 25px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav-item.active .nav-link {
+            background: rgba(0,0,0,0.2);
+        }
+
+        .nav-item.dropdown .nav-link::after {
+            content: " ▼";
+            font-size: 10px;
+            margin-left: 5px;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .welcome-section {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin: 40px 0;
+        }
+
+        .welcome-title {
+            font-size: 36px;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .welcome-text {
+            font-size: 18px;
+            color: #6c757d;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .header-top-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+            }
+
+            .nav-link {
+                border-right: none;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .company-name {
+                font-size: 24px;
+            }
+        }
+
+        /* Animation */
+        @@keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-section {
+            animation: fadeInUp 1s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Top -->
+    <header class="header-top">
+        <div class="container">
+            <div class="header-top-content">
+                <div class="logo-section">
+                    <div class="logo"></div>
+                    <h1 class="company-name">Điện Cơ Hoàng Phát</h1>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <span class="contact-main">Lô 19 đường D1</span>
+                            <span class="contact-sub">P. Phước Tân,T. Đồng Nai</span>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <span class="contact-main">097 842 6694</span>
+                            <span class="contact-sub">Hoạt động 24/7</span>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-details">
+                            <span class="contact-main">diencohoangphat</span>
+                            <span class="contact-sub">@@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Menu -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-menu">
+                <li class="nav-item active">
+                    <a href="#" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Giới Thiệu</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Sản Phẩm</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Bảng Giá</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Tin Tức</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Thắc Mắc</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Liên Hệ</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="welcome-section">
+                <h2 class="welcome-title">Chào Mừng Đến Với Điện Cơ Hoàng Phát</h2>
+                <p class="welcome-text">
+                    Chúng tôi chuyên cung cấp các sản phẩm và dịch vụ điện cơ chất lượng cao. 
+                    Với nhiều năm kinh nghiệm trong ngành, chúng tôi cam kết mang đến cho khách hàng 
+                    những giải pháp tối ưu và dịch vụ hỗ trợ tận tâm 24/7.
+                </p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
